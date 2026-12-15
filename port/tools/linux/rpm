@@ -43,7 +43,7 @@ try {
 	await Bun.$`cp -a ${folder} ${app}`;
 	symlinkSync(`/usr/share/${name}/bin/${name}`, join(root, 'usr/bin', name));
 	writeSystemFiles(root, folder, product, 'usr/share/zsh/site-functions');
-	// mkdirSync's mode is masked by the umask, and the payload keeps each folder's mode.
+	// The payload keeps each file's mode: a folder made under umask 077 would install 0700.
 	await Bun.$`chmod -R u+rwX,go+rX,go-w ${root}`;
 
 	const elves = await elfFiles(app);
