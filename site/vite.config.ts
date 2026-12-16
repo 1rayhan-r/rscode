@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart({
-      pages: [{ path: "/" }, { path: "/branding" }],
+      pages: [{ path: "/" }, { path: "/branding" }, { path: "/404" }],
       prerender: { enabled: true, crawlLinks: false, failOnError: true },
     }),
     viteReact(),
