@@ -3,13 +3,14 @@
 set -euo pipefail
 mkdir -p "$HOME/.icewm"
 echo 'ShowTaskBar = 0' >"$HOME/.icewm/preferences"
+"$APP" &
+app=$!
+window=$(timeout 30 xdotool search --sync --onlyvisible --class 'com\.rokartur\.rscode' | head -1)
+# The catalog starts the window manager after the app has mapped its window.
 icewm &
 wm=$!
 trap 'kill "$wm" 2>/dev/null || true' EXIT
 timeout 10 xdotool search --sync --class icewm >/dev/null
-"$APP" &
-app=$!
-window=$(timeout 30 xdotool search --sync --onlyvisible --class 'com\.rokartur\.rscode' | head -1)
 xdotool windowmove "$window" 0 0
 xdotool windowsize "$window" 796 570
 for attempt in {1..20}; do
