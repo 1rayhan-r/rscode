@@ -153,7 +153,7 @@ Review the generated Markdown and [versioned SVG](../port/results/releases/v1.15
 
 ## Check a change
 
-- `port/tools/linux/test-appimage <image>` runs the editor and webview messaging tests in an offline Ubuntu 22.04 container without WebKitGTK. Run it on the target architecture.
+- `port/tools/linux/test-appimage <image>` checks the first window without arguments after resizing it on an 800×600 X11 desktop, then runs the editor and webview messaging tests in an offline Ubuntu 22.04 container without WebKitGTK. Run it on the target architecture.
 - `port/tools/build/linux-build 'bun test port/tools/linux/appimage.test.ts'` builds small stable and Insiders images with the pinned runtime from GitHub. It reads the embedded update information, extracts the desktop entry without FUSE and checks the zsync filename, URL and checksum.
 - `port/tools/checks/cargo-test -p app update::` runs the feed, state and install tests; `a_failed_move_in_puts_the_installed_app_back` is the one for the swap.
 - `port/tools/infra/studio 'port/tools/macos/package-app'` makes an ad-hoc signed package. Its exit code is `codesign --verify`'s, else `spctl -a`'s: 3 with a good signature on the Studio, where Gatekeeper assessments are disabled, so read the `codesign --verify ok` line.

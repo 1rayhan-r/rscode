@@ -6,6 +6,14 @@
 root=${APPDIR:-$(dirname "$0")}
 app="$root/@@NAME@@"
 if [ -d "$root/webkit" ]; then
+  # Mesa's software Vulkan driver can present black frames under X11 on Jammy.
+  # Let wgpu fall back to EGL when there is no GPU and no explicit driver choice.
+  if [ -n "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] && [ ! -e /dev/dri ] && [ ! -e /dev/nvidiactl ] &&
+     [ -z "${VK_ICD_FILENAMES+x}${VK_DRIVER_FILES+x}${VK_ADD_DRIVER_FILES+x}" ]; then
+    for driver in /usr/share/vulkan/icd.d/lvp_icd*.json; do
+      if [ -f "$driver" ]; then export VK_ICD_FILENAMES=/dev/null; fi
+    done
+  fi
   exec 9<"$root/webkit"
   export WEBKIT_INJECTED_BUNDLE_PATH="$root/webkit/injected-bundle"
   export GIO_EXTRA_MODULES="$root/gio${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
