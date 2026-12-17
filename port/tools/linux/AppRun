@@ -1,9 +1,16 @@
 #!/bin/sh
-# AppRun of the AppImage (port/tools/linux/appimage fills in @@NAME@@, the executable). The image bundles no library, so
+# AppRun of the AppImage (port/tools/linux/appimage fills in @@NAME@@, the executable). Even with bundled libraries,
 # when the system lacks a required library or version, the dynamic loader can fail before any of the app's code
 # runs, with stderr invisible on a double-click (rscode#248). Wait for the app as upstream's
 # resources/linux/bin/code.sh does, and check for a loader error before showing the diagnostic dialog.
-app="${APPDIR:-$(dirname "$0")}/@@NAME@@"
+root=${APPDIR:-$(dirname "$0")}
+app="$root/@@NAME@@"
+if [ -d "$root/webkit" ]; then
+  exec 9<"$root/webkit"
+  export WEBKIT_INJECTED_BUNDLE_PATH="$root/webkit/injected-bundle"
+  export GIO_EXTRA_MODULES="$root/gio${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
+  export GSETTINGS_SCHEMA_DIR="$root/schemas"
+fi
 "$app" "$@"
 code=$?
 case "$code" in
